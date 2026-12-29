@@ -1,0 +1,12 @@
+ask:
+  fields:
+    question:
+      required: true
+      selector:
+        text:
+    place:
+      selector:
+        text:
+    language:
+      selector:
+        language:

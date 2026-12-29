@@ -1,0 +1,87 @@
+{
+  "title": "Web Answers",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lascia che il tuo assistente cerchi sul web",
+        "description": "Le domande a cui la tua casa non sa rispondere da sola vanno al server di Mare Liberum a Helsinki. Legge pagine web pubbliche e rimanda una o due frasi con la loro fonte. Gratis, senza chiave e senza account.\n\n**Che cosa lascia la tua casa:** le parole della domanda, la lingua, il paese impostato in Home Assistant e, se ne inserisci una qui sotto, la tua città. Il server tiene una domanda in memoria per dieci minuti e non scrive nulla. Nulla viene inviato prima che qualcuno faccia una domanda.\n\n[Come funziona e che cosa non può fare]({page}) · [Privacy]({privacy})",
+        "data": {
+          "place": "Città per le domande che non ne nominano una (facoltativo)",
+          "assist_tool": "Darlo come strumento ai modelli linguistici",
+          "say_source": "Dire la fonte dopo ogni risposta"
+        },
+        "data_description": {
+          "place": "«Che tempo farà domani?» si riferisce allora a questa città. Viene inviata con ogni domanda.",
+          "assist_tool": "Ogni agente di conversazione che può controllare i tuoi dispositivi può allora cercare da solo.",
+          "say_source": "Disattivalo se vuoi sentire solo la risposta."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Il server di Mare Liberum non è raggiungibile. Controlla la connessione a Internet e riprova."
+    },
+    "abort": {
+      "single_instance_allowed": "Già configurato. È possibile una sola configurazione."
+    },
+    "create_entry": {
+      "default": "Da ora gli agenti con un modello linguistico possono cercare sul web.\n\nSenza modello linguistico: apri Impostazioni > Assistenti vocali, seleziona il tuo assistente e scegli **Web Answers** come agente di conversazione. I comandi per i tuoi dispositivi restano in casa."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Web Answers",
+        "description": "[Come funziona e che cosa non può fare]({page}) · [Privacy]({privacy})",
+        "data": {
+          "place": "Città per le domande che non ne nominano una (facoltativo)",
+          "assist_tool": "Darlo come strumento ai modelli linguistici",
+          "say_source": "Dire la fonte dopo ogni risposta"
+        },
+        "data_description": {
+          "place": "«Che tempo farà domani?» si riferisce allora a questa città. Viene inviata con ogni domanda.",
+          "assist_tool": "Ogni agente di conversazione che può controllare i tuoi dispositivi può allora cercare da solo.",
+          "say_source": "Disattivalo se vuoi sentire solo la risposta."
+        }
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Fare una domanda",
+      "description": "Cerca una domanda sul web e restituisce una breve risposta con la sua fonte.",
+      "fields": {
+        "question": {
+          "name": "Domanda",
+          "description": "La domanda intera in parole semplici. Lascia la tua casa."
+        },
+        "place": {
+          "name": "Luogo",
+          "description": "La città a cui si riferisce la domanda quando non ne nomina una. Se manca, vale quella delle impostazioni di Web Answers."
+        },
+        "language": {
+          "name": "Lingua",
+          "description": "La lingua della risposta. Se manca, vale quella di Home Assistant."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Web Answers non è configurato. Aggiungilo prima in Impostazioni > Dispositivi e servizi."
+    },
+    "unreachable": {
+      "message": "Il server di Mare Liberum non è raggiungibile."
+    }
+  },
+  "common": {
+    "moment": "Controllo.",
+    "place_needed": "Per quale città?",
+    "reading": "Ci vuole più tempo del solito. Chiedimelo di nuovo tra un momento.",
+    "share_used": "Per oggi ho cercato tutto quello che posso. Chiedimelo di nuovo domani.",
+    "asleep": "Al momento non posso cercare nulla. Riprova tra qualche minuto.",
+    "not_found": "Non ho trovato una risposta a questa domanda.",
+    "unreachable": "Al momento non riesco a raggiungere le risposte dal web.",
+    "unsure": "Non ne sono del tutto sicuro: {answer}",
+    "source": "Fonte: {source}."
+  }
+}

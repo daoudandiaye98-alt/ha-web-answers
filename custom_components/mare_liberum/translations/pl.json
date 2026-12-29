@@ -1,0 +1,87 @@
+{
+  "title": "Web Answers",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pozwól asystentowi sprawdzić coś w sieci",
+        "description": "Pytania, na które Twój dom nie potrafi sam odpowiedzieć, trafiają na serwer Mare Liberum w Helsinkach. Czyta on publiczne strony internetowe i odsyła jedno lub dwa zdania wraz ze źródłem. Za darmo, bez klucza i bez konta.\n\n**Co opuszcza Twój dom:** słowa pytania, język, kraj ustawiony w Home Assistant oraz miejscowość, jeśli podasz ją poniżej. Serwer trzyma pytanie dziesięć minut w pamięci i niczego nie zapisuje. Nic nie jest wysyłane, zanim ktoś o coś nie zapyta.\n\n[Jak to działa i czego nie potrafi]({page}) · [Prywatność]({privacy})",
+        "data": {
+          "place": "Miejscowość dla pytań, które żadnej nie wymieniają (opcjonalnie)",
+          "assist_tool": "Udostępnij modelom językowym jako narzędzie",
+          "say_source": "Podawaj źródło po każdej odpowiedzi"
+        },
+        "data_description": {
+          "place": "„Jaka będzie jutro pogoda?” dotyczy wtedy tej miejscowości. Jest wysyłana z każdym pytaniem.",
+          "assist_tool": "Każdy agent konwersacji, który może sterować urządzeniami, może wtedy sam coś sprawdzić.",
+          "say_source": "Wyłącz, jeśli chcesz słyszeć tylko odpowiedź."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć się z serwerem Mare Liberum. Sprawdź połączenie z internetem i spróbuj ponownie."
+    },
+    "abort": {
+      "single_instance_allowed": "Już skonfigurowano. Możliwa jest tylko jedna konfiguracja."
+    },
+    "create_entry": {
+      "default": "Agenci z modelem językowym mogą od teraz sprawdzać informacje w sieci.\n\nBez modelu językowego: otwórz Ustawienia > Asystenci głosowi, wybierz swojego asystenta i ustaw **Web Answers** jako agenta konwersacji. Polecenia dla urządzeń nadal pozostają w domu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Web Answers",
+        "description": "[Jak to działa i czego nie potrafi]({page}) · [Prywatność]({privacy})",
+        "data": {
+          "place": "Miejscowość dla pytań, które żadnej nie wymieniają (opcjonalnie)",
+          "assist_tool": "Udostępnij modelom językowym jako narzędzie",
+          "say_source": "Podawaj źródło po każdej odpowiedzi"
+        },
+        "data_description": {
+          "place": "„Jaka będzie jutro pogoda?” dotyczy wtedy tej miejscowości. Jest wysyłana z każdym pytaniem.",
+          "assist_tool": "Każdy agent konwersacji, który może sterować urządzeniami, może wtedy sam coś sprawdzić.",
+          "say_source": "Wyłącz, jeśli chcesz słyszeć tylko odpowiedź."
+        }
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Zadaj pytanie",
+      "description": "Sprawdza jedno pytanie w sieci i zwraca krótką odpowiedź ze źródłem.",
+      "fields": {
+        "question": {
+          "name": "Pytanie",
+          "description": "Całe pytanie prostymi słowami. Opuszcza Twój dom."
+        },
+        "place": {
+          "name": "Miejsce",
+          "description": "Miejscowość, której dotyczy pytanie, jeśli samo żadnej nie wymienia. Bez podania używana jest ta z ustawień Web Answers."
+        },
+        "language": {
+          "name": "Język",
+          "description": "Język odpowiedzi. Bez podania używany jest język Home Assistant."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Web Answers nie jest skonfigurowane. Najpierw dodaj je w Ustawienia > Urządzenia oraz usługi."
+    },
+    "unreachable": {
+      "message": "Nie można połączyć się z serwerem Mare Liberum."
+    }
+  },
+  "common": {
+    "moment": "Sprawdzam.",
+    "place_needed": "Dla jakiej miejscowości?",
+    "reading": "Trwa to dłużej niż zwykle. Zapytaj mnie ponownie za chwilę.",
+    "share_used": "Na dziś sprawdziłem tyle, ile mogę. Zapytaj mnie ponownie jutro.",
+    "asleep": "Teraz nie mogę niczego sprawdzić. Spróbuj ponownie za kilka minut.",
+    "not_found": "Nie znalazłem na to odpowiedzi.",
+    "unreachable": "Nie mogę teraz połączyć się z odpowiedziami z sieci.",
+    "unsure": "Nie jestem całkiem pewien: {answer}",
+    "source": "Źródło: {source}."
+  }
+}

@@ -1,0 +1,27 @@
+name: Something does not work
+description: An answer was wrong, or something else went wrong
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version of Home Assistant
+      placeholder: 2026.12.4
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask, and what came back?
+      description: The words of the question and of the answer. Leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have come back?
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or diagnostics
+      description: Settings > Devices & services > Web Answers > Download diagnostics. No question and no town is in it.
+      render: text

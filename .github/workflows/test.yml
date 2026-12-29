@@ -1,0 +1,45 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Home Assistant ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: 2026.10.4
+            kit: pytest-homeassistant-custom-component==0.13.375
+          - version: 2026.11.3
+            kit: pytest-homeassistant==2026.11.3
+          - version: 2026.12.4
+            kit: pytest-homeassistant==2026.12.4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Home Assistant and its test kit
+        run: |
+          pip install uv
+          uv pip install --system "homeassistant==${{ matrix.version }}"
+          python tests/requirements.py > /tmp/requirements.txt
+          uv pip install --system "${{ matrix.kit }}" -r /tmp/requirements.txt \
+            --constraint "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
+      - run: pytest
+
+  style:
+    name: Style
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run ruff check .
+      - run: pipx run ruff format --check .

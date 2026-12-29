@@ -1,0 +1,17 @@
+{
+  "domain": "mare_liberum",
+  "name": "Web Answers (Mare Liberum)",
+  "after_dependencies": ["assist_pipeline", "intent"],
+  "categories": ["ai_voice.voice_assistants"],
+  "codeowners": ["@daoudandiaye98-alt"],
+  "config_flow": true,
+  "connectivity": ["cloud"],
+  "dependencies": ["conversation"],
+  "documentation": "https://github.com/daoudandiaye98-alt/ha-web-answers",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/daoudandiaye98-alt/ha-web-answers/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

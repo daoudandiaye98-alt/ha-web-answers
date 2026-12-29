@@ -1,0 +1,7 @@
+{
+  "services": {
+    "ask": {
+      "service": "mdi:web-check"
+    }
+  }
+}

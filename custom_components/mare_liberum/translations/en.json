@@ -1,0 +1,87 @@
+{
+  "title": "Web Answers",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Let your assistant look something up on the web",
+        "description": "Questions your home cannot answer by itself go to the server of Mare Liberum in Helsinki. It reads public web pages and sends back one or two sentences with their source. Free, without a key or an account.\n\n**What leaves your home:** the words of the question, the language, the country set in Home Assistant and, if you enter one below, your town. The server keeps a question in memory for ten minutes and writes nothing down. Nothing is sent before somebody asks.\n\n[How it works and what it cannot do]({page}) · [Privacy]({privacy})",
+        "data": {
+          "place": "Town for questions that name none (optional)",
+          "assist_tool": "Give it to language models as a tool",
+          "say_source": "Say the source after each answer"
+        },
+        "data_description": {
+          "place": "Then \"What is the weather tomorrow?\" means this town. It goes along with every question.",
+          "assist_tool": "Every conversation agent that may control your devices can then look something up by itself.",
+          "say_source": "Turn it off if you only want to hear the answer."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The server of Mare Liberum cannot be reached. Check the internet connection and try again."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Only a single configuration is possible."
+    },
+    "create_entry": {
+      "default": "Agents with a language model can look something up from now on.\n\nWithout a language model: open Settings > Voice assistants, select your assistant and choose **Web Answers** as its conversation agent. Commands for your devices still stay in your home."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Web Answers",
+        "description": "[How it works and what it cannot do]({page}) · [Privacy]({privacy})",
+        "data": {
+          "place": "Town for questions that name none (optional)",
+          "assist_tool": "Give it to language models as a tool",
+          "say_source": "Say the source after each answer"
+        },
+        "data_description": {
+          "place": "Then \"What is the weather tomorrow?\" means this town. It goes along with every question.",
+          "assist_tool": "Every conversation agent that may control your devices can then look something up by itself.",
+          "say_source": "Turn it off if you only want to hear the answer."
+        }
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Ask a question",
+      "description": "Looks one question up on the web and returns a short answer with its source.",
+      "fields": {
+        "question": {
+          "name": "Question",
+          "description": "The whole question in plain words. It leaves your home."
+        },
+        "place": {
+          "name": "Place",
+          "description": "The town that is meant where the question names none. Without it, the one from the settings of Web Answers is used."
+        },
+        "language": {
+          "name": "Language",
+          "description": "The language of the answer. Without it, the language of Home Assistant is used."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Web Answers is not set up. Add it under Settings > Devices & services first."
+    },
+    "unreachable": {
+      "message": "The server of Mare Liberum cannot be reached."
+    }
+  },
+  "common": {
+    "moment": "Let me look that up.",
+    "place_needed": "For which place?",
+    "reading": "This is taking longer than usual. Please ask me again in a moment.",
+    "share_used": "I have looked up as much as I may for today. Please ask me again tomorrow.",
+    "asleep": "I cannot look anything up right now. Please try again in a few minutes.",
+    "not_found": "I did not find an answer to that.",
+    "unreachable": "I cannot reach the web answers right now.",
+    "unsure": "I am not quite certain: {answer}",
+    "source": "Source: {source}."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Web Answers",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lass deinen Assistenten im Web nachsehen",
+        "description": "Fragen, die dein Zuhause nicht selbst beantworten kann, gehen an den Server von Mare Liberum in Helsinki. Er liest öffentliche Webseiten und schickt ein bis zwei Sätze mit Quelle zurück. Kostenlos, ohne Schlüssel und ohne Konto.\n\n**Was dein Zuhause verlässt:** die Worte der Frage, die Sprache, das in Home Assistant eingestellte Land und dein Ort, falls du unten einen einträgst. Der Server behält eine Frage zehn Minuten im Arbeitsspeicher und schreibt nichts auf. Bevor jemand fragt, wird nichts gesendet.\n\n[Wie es funktioniert und was es nicht kann]({page}) · [Datenschutz]({privacy})",
+        "data": {
+          "place": "Ort für Fragen, die keinen nennen (optional)",
+          "assist_tool": "Sprachmodellen als Werkzeug geben",
+          "say_source": "Nach jeder Antwort die Quelle nennen"
+        },
+        "data_description": {
+          "place": "„Wie wird das Wetter morgen?“ und „Wann sind die nächsten Ferien?“ meinen dann diesen Ort. Er wird mit jeder Frage mitgeschickt.",
+          "assist_tool": "Jeder Konversationsagent, der deine Geräte steuern darf, kann dann von selbst nachsehen.",
+          "say_source": "Schalte es aus, wenn du nur die Antwort hören möchtest."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Server von Mare Liberum ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal."
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits konfiguriert. Nur eine einzige Konfiguration ist möglich."
+    },
+    "create_entry": {
+      "default": "Agenten mit Sprachmodell können ab jetzt im Web nachsehen.\n\nOhne Sprachmodell: Öffne Einstellungen > Sprachassistenten, wähle deinen Assistenten und stelle als Konversationsagent **Web Answers** ein. Befehle für deine Geräte bleiben weiter in deinem Zuhause."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Web Answers",
+        "description": "[Wie es funktioniert und was es nicht kann]({page}) · [Datenschutz]({privacy})",
+        "data": {
+          "place": "Ort für Fragen, die keinen nennen (optional)",
+          "assist_tool": "Sprachmodellen als Werkzeug geben",
+          "say_source": "Nach jeder Antwort die Quelle nennen"
+        },
+        "data_description": {
+          "place": "„Wie wird das Wetter morgen?“ und „Wann sind die nächsten Ferien?“ meinen dann diesen Ort. Er wird mit jeder Frage mitgeschickt.",
+          "assist_tool": "Jeder Konversationsagent, der deine Geräte steuern darf, kann dann von selbst nachsehen.",
+          "say_source": "Schalte es aus, wenn du nur die Antwort hören möchtest."
+        }
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Eine Frage stellen",
+      "description": "Sieht eine Frage im Web nach und gibt eine kurze Antwort mit Quelle zurück.",
+      "fields": {
+        "question": {
+          "name": "Frage",
+          "description": "Die ganze Frage in einfachen Worten. Sie verlässt dein Zuhause."
+        },
+        "place": {
+          "name": "Ort",
+          "description": "Der Ort, der gemeint ist, wenn die Frage keinen nennt. Ohne Angabe gilt der aus den Einstellungen von Web Answers."
+        },
+        "language": {
+          "name": "Sprache",
+          "description": "Die Sprache der Antwort. Ohne Angabe gilt die Sprache von Home Assistant."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Web Answers ist nicht eingerichtet. Füge es zuerst unter Einstellungen > Geräte & Dienste hinzu."
+    },
+    "unreachable": {
+      "message": "Der Server von Mare Liberum ist nicht erreichbar."
+    }
+  },
+  "common": {
+    "moment": "Ich sehe nach.",
+    "place_needed": "Für welchen Ort?",
+    "reading": "Das dauert länger als sonst. Frag mich bitte gleich noch einmal.",
+    "share_used": "Für heute habe ich so viel nachgesehen, wie ich darf. Frag mich bitte morgen wieder.",
+    "asleep": "Ich kann gerade nichts nachsehen. Versuch es bitte in ein paar Minuten noch einmal.",
+    "not_found": "Dazu habe ich keine Antwort gefunden.",
+    "unreachable": "Ich erreiche die Web-Antworten gerade nicht.",
+    "unsure": "Ich bin nicht ganz sicher: {answer}",
+    "source": "Quelle: {source}."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Web Answers",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Laissez votre assistant chercher sur le web",
+        "description": "Les questions auxquelles votre maison ne peut pas répondre elle-même vont au serveur de Mare Liberum à Helsinki. Il lit des pages web publiques et renvoie une ou deux phrases avec leur source. Gratuit, sans clé ni compte.\n\n**Ce qui quitte votre maison :** les mots de la question, la langue, le pays réglé dans Home Assistant et, si vous en saisissez une ci-dessous, votre ville. Le serveur garde une question dix minutes en mémoire et n'écrit rien. Rien n'est envoyé avant que quelqu'un ne pose une question.\n\n[Comment cela fonctionne et ce que cela ne peut pas faire]({page}) · [Confidentialité]({privacy})",
+        "data": {
+          "place": "Ville pour les questions qui n'en nomment aucune (facultatif)",
+          "assist_tool": "La donner comme outil aux modèles de langage",
+          "say_source": "Dire la source après chaque réponse"
+        },
+        "data_description": {
+          "place": "« Quel temps fera-t-il demain ? » concerne alors cette ville. Elle est envoyée avec chaque question.",
+          "assist_tool": "Chaque agent de conversation qui peut contrôler vos appareils peut alors chercher de lui-même.",
+          "say_source": "Désactivez cette option si vous voulez seulement entendre la réponse."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Le serveur de Mare Liberum est injoignable. Vérifiez la connexion à Internet et réessayez."
+    },
+    "abort": {
+      "single_instance_allowed": "Déjà configuré. Une seule configuration est possible."
+    },
+    "create_entry": {
+      "default": "Les agents dotés d'un modèle de langage peuvent désormais chercher sur le web.\n\nSans modèle de langage : ouvrez Paramètres > Assistants vocaux, sélectionnez votre assistant et choisissez **Web Answers** comme agent de conversation. Les commandes pour vos appareils restent dans votre maison."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Web Answers",
+        "description": "[Comment cela fonctionne et ce que cela ne peut pas faire]({page}) · [Confidentialité]({privacy})",
+        "data": {
+          "place": "Ville pour les questions qui n'en nomment aucune (facultatif)",
+          "assist_tool": "La donner comme outil aux modèles de langage",
+          "say_source": "Dire la source après chaque réponse"
+        },
+        "data_description": {
+          "place": "« Quel temps fera-t-il demain ? » concerne alors cette ville. Elle est envoyée avec chaque question.",
+          "assist_tool": "Chaque agent de conversation qui peut contrôler vos appareils peut alors chercher de lui-même.",
+          "say_source": "Désactivez cette option si vous voulez seulement entendre la réponse."
+        }
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Poser une question",
+      "description": "Cherche une question sur le web et renvoie une courte réponse avec sa source.",
+      "fields": {
+        "question": {
+          "name": "Question",
+          "description": "La question entière, en mots simples. Elle quitte votre maison."
+        },
+        "place": {
+          "name": "Lieu",
+          "description": "La ville concernée lorsque la question n'en nomme aucune. Sans indication, celle des paramètres de Web Answers est utilisée."
+        },
+        "language": {
+          "name": "Langue",
+          "description": "La langue de la réponse. Sans indication, celle de Home Assistant est utilisée."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Web Answers n'est pas configuré. Ajoutez-le d'abord sous Paramètres > Appareils et services."
+    },
+    "unreachable": {
+      "message": "Le serveur de Mare Liberum est injoignable."
+    }
+  },
+  "common": {
+    "moment": "Je regarde.",
+    "place_needed": "Pour quelle ville ?",
+    "reading": "Cela prend plus de temps que d'habitude. Redemandez-moi dans un instant.",
+    "share_used": "J'ai cherché autant que je le peux pour aujourd'hui. Redemandez-moi demain.",
+    "asleep": "Je ne peux rien chercher pour le moment. Réessayez dans quelques minutes.",
+    "not_found": "Je n'ai pas trouvé de réponse à cela.",
+    "unreachable": "Je n'arrive pas à joindre les réponses du web pour le moment.",
+    "unsure": "Je ne suis pas tout à fait sûr : {answer}",
+    "source": "Source : {source}."
+  }
+}

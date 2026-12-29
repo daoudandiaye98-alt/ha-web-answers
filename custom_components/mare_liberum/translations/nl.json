@@ -1,0 +1,87 @@
+{
+  "title": "Web Answers",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Laat je assistent iets opzoeken op het web",
+        "description": "Vragen die je huis zelf niet kan beantwoorden, gaan naar de server van Mare Liberum in Helsinki. Die leest openbare webpagina's en stuurt één of twee zinnen met hun bron terug. Gratis, zonder sleutel en zonder account.\n\n**Wat je huis verlaat:** de woorden van de vraag, de taal, het land dat in Home Assistant is ingesteld en, als je er hieronder een invult, je plaats. De server bewaart een vraag tien minuten in het geheugen en schrijft niets op. Er wordt niets verstuurd voordat iemand iets vraagt.\n\n[Hoe het werkt en wat het niet kan]({page}) · [Privacy]({privacy})",
+        "data": {
+          "place": "Plaats voor vragen die er geen noemen (optioneel)",
+          "assist_tool": "Als hulpmiddel aan taalmodellen geven",
+          "say_source": "Na elk antwoord de bron noemen"
+        },
+        "data_description": {
+          "place": "‘Wat voor weer wordt het morgen?’ gaat dan over deze plaats. Die wordt met elke vraag meegestuurd.",
+          "assist_tool": "Elke gespreksagent die je apparaten mag bedienen, kan dan zelf iets opzoeken.",
+          "say_source": "Zet dit uit als je alleen het antwoord wilt horen."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De server van Mare Liberum is niet bereikbaar. Controleer de internetverbinding en probeer het opnieuw."
+    },
+    "abort": {
+      "single_instance_allowed": "Al geconfigureerd. Er is maar één configuratie mogelijk."
+    },
+    "create_entry": {
+      "default": "Agents met een taalmodel kunnen vanaf nu iets opzoeken op het web.\n\nZonder taalmodel: open Instellingen > Spraakassistenten, kies je assistent en stel **Web Answers** in als gespreksagent. Opdrachten voor je apparaten blijven in huis."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Web Answers",
+        "description": "[Hoe het werkt en wat het niet kan]({page}) · [Privacy]({privacy})",
+        "data": {
+          "place": "Plaats voor vragen die er geen noemen (optioneel)",
+          "assist_tool": "Als hulpmiddel aan taalmodellen geven",
+          "say_source": "Na elk antwoord de bron noemen"
+        },
+        "data_description": {
+          "place": "‘Wat voor weer wordt het morgen?’ gaat dan over deze plaats. Die wordt met elke vraag meegestuurd.",
+          "assist_tool": "Elke gespreksagent die je apparaten mag bedienen, kan dan zelf iets opzoeken.",
+          "say_source": "Zet dit uit als je alleen het antwoord wilt horen."
+        }
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Een vraag stellen",
+      "description": "Zoekt een vraag op op het web en geeft een kort antwoord met de bron terug.",
+      "fields": {
+        "question": {
+          "name": "Vraag",
+          "description": "De hele vraag in gewone woorden. Die verlaat je huis."
+        },
+        "place": {
+          "name": "Plaats",
+          "description": "De plaats die bedoeld is als de vraag er geen noemt. Zonder opgave geldt die uit de instellingen van Web Answers."
+        },
+        "language": {
+          "name": "Taal",
+          "description": "De taal van het antwoord. Zonder opgave geldt die van Home Assistant."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_set_up": {
+      "message": "Web Answers is niet ingesteld. Voeg het eerst toe onder Instellingen > Apparaten en diensten."
+    },
+    "unreachable": {
+      "message": "De server van Mare Liberum is niet bereikbaar."
+    }
+  },
+  "common": {
+    "moment": "Ik zoek het op.",
+    "place_needed": "Voor welke plaats?",
+    "reading": "Het duurt langer dan normaal. Vraag het me zo nog eens.",
+    "share_used": "Voor vandaag heb ik zoveel opgezocht als ik mag. Vraag het me morgen nog eens.",
+    "asleep": "Ik kan nu niets opzoeken. Probeer het over een paar minuten opnieuw.",
+    "not_found": "Daar heb ik geen antwoord op gevonden.",
+    "unreachable": "Ik kan de antwoorden van het web nu niet bereiken.",
+    "unsure": "Ik weet het niet helemaal zeker: {answer}",
+    "source": "Bron: {source}."
+  }
+}
